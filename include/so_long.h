@@ -6,7 +6,7 @@
 /*   By: izen <izen@student.42tokyo.jp>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/28 03:22:49 by izen              #+#    #+#             */
-/*   Updated: 2025/07/15 16:25:02 by izen             ###   ########.fr       */
+/*   Updated: 2025/08/18 20:28:19 by izen             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ typedef struct s_enemy
 }					t_enemy;
 
 # ifndef TEST_MODE
+
 typedef struct s_game
 {
 	void			*mlx;

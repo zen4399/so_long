@@ -26,9 +26,10 @@ static void	init_game(t_game *g, char *map_path)
 	load_all_images(g);
 	render_map(g);
 }
+
 int	main(int argc, char **argv)
 {
-	t_game g;
+	t_game	g;
 
 	if (argc != 2)
 		error_exit("Usage: ./so_long <map.ber>");
