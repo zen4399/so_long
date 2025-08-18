@@ -27,12 +27,18 @@ void	move_player(t_game *g, int dx, int dy)
 		}
 		return ;
 	}
-	g->map.grid[g->map.player_pos.y][g->map.player_pos.x] = EMPTY;
-	g->map.player_pos.x = nx;
-	g->map.player_pos.y = ny;
-	g->map.grid[ny][nx] = PLAYER;
-	printf("Moves: %d\n", ++g->move_count);
-	render_map(g);
+        g->map.grid[g->map.player_pos.y][g->map.player_pos.x] = EMPTY;
+        g->map.player_pos.x = nx;
+        g->map.player_pos.y = ny;
+        g->map.grid[ny][nx] = PLAYER;
+        g->move_count++;
+        printf("Moves: %d\n", g->move_count);
+        if (check_enemy_collision(g))
+        {
+                printf("Game Over\n");
+                exit(EXIT_FAILURE);
+        }
+        render_map(g);
 }
 
 int	handle_key(int key, t_game *g)

@@ -85,8 +85,10 @@ void	check_and_fill_row(t_map *m, int y, const char *line)
 			m->cnt_exit++;
 		else if (line[x] == COLLECTIBLE)
 			m->cnt_col++;
-		else if (line[x] != EMPTY && line[x] != WALL)
-			error_exit("Invalid character in map");
+                else if (line[x] == 'M')
+                        ;
+                else if (line[x] != EMPTY && line[x] != WALL)
+                        error_exit("Invalid character in map");
 		m->grid[y][x] = line[x];
 		x++;
 	}

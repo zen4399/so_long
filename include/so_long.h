@@ -14,6 +14,7 @@
 # define SO_LONG_H
 
 # include "get_next_line.h"
+# include "libft.h"
 # include <stdio.h>
 # ifndef TEST_MODE
 #  include <mlx.h>
@@ -125,7 +126,13 @@ void				render_map(t_game *g);
 void				move_player(t_game *g, int dx, int dy);
 int					handle_key(int key, t_game *g);
 void				put_image_by_char(t_game *g, char c, int x, int y);
-char				**load_test_map(void);
+char                            **load_test_map(void);
+void                            init_enemies(t_game *g);
+void                            move_enemies(t_game *g);
+void                            draw_enemies(t_game *g);
+int                                     check_enemy_collision(t_game *g);
+void                            free_enemies(t_enemy *en);
+int                                     game_loop(t_game *g);
 # endif
 
 void				destroy_images(t_game *g);
