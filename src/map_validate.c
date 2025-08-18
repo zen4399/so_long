@@ -1,6 +1,17 @@
 #include "so_long.h"
 #include <stdbool.h>
 
+static int	is_valid_tile_char(char c)
+{
+	if (c == EMPTY || c == WALL || c == COLLECTIBLE || c == EXIT || c == PLAYER)
+		return (1);
+#ifdef BONUS
+	if (c == 'M')
+		return (1);
+#endif
+	return (0);
+}
+
 static void	dfs(t_map *m, bool **vis, int y, int x)
 {
 	static const int	dx[4] = {1, -1, 0, 0};
@@ -68,6 +79,7 @@ bool	is_path_valid(t_map *m)
 	return (ok);
 }
 
+
 void	check_and_fill_row(t_map *m, int y, const char *line)
 {
 	int	x;
@@ -85,7 +97,7 @@ void	check_and_fill_row(t_map *m, int y, const char *line)
 			m->cnt_exit++;
 		else if (line[x] == COLLECTIBLE)
 			m->cnt_col++;
-		else if (line[x] != EMPTY && line[x] != WALL)
+		else if (!is_valid_tile_char(line[x]))
 			error_exit("Invalid character in map");
 		m->grid[y][x] = line[x];
 		x++;

@@ -40,11 +40,11 @@ void	restart_game(t_game *g)
 		while (j < g->map.width)
 		{
 			if (g->map[i][j] == EMPTY)
-				g->map[i][j] = 'C';
+				g->map[i][j] = COLLECTIBLE;
 			j++;
 		}
 		i++;
 	}
-	init_enemies(g);
 	free_enemies(g);
+	init_enemies(g);
 }
