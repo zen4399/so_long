@@ -86,34 +86,29 @@ typedef struct s_game
 	void			*img_player;
 	void			*img_floor;
 	void			*img_enemy;
+	void			*img_player2;
 	int				game_over;
 	int				game_won;
+	int				frame_counter;
+	int				player_frame;
 	t_enemy			*enemies;
 }					t_game;
 # endif
 
-// Memory allocation functions
 char				**alloc_grid(int height, int width);
 bool				**alloc_bool_grid(int height, int width);
-
-// Map initialization and utility functions
 void				init_map(t_map *m);
 void				init_map_counts(t_map *m);
 void				print_map(t_map *m);
 void				free_map(t_map *map);
 void				error_exit(const char *msg);
-
-// Map parsing and validation functions
 void				parse_map(const char *path, t_map *map);
 void				check_and_fill_row(t_map *m, int row, const char *line);
 void				check_boundaries(t_map *m);
 bool				is_path_valid(t_map *m);
 
 # ifndef TEST_MODE
-// Game functions (MLX dependent)
 bool				check_unreachable(t_map *m, bool **vis);
-
-// Graphics functions
 void				init_graphics(t_game *g);
 void				destroy_graphics(t_game *g);
 void				draw_wall(t_game *g, int x, int y);
@@ -121,12 +116,18 @@ void				draw_space(t_game *g, int x, int y);
 void				draw_collectible(t_game *g, int x, int y);
 void				draw_exit(t_game *g, int x, int y);
 void				draw_player(t_game *g, int x, int y);
-
 void				render_map(t_game *g);
 void				move_player(t_game *g, int dx, int dy);
 int					handle_key(int key, t_game *g);
 void				put_image_by_char(t_game *g, char c, int x, int y);
 char				**load_test_map(void);
+void				init_enemies(t_game *g);
+void				free_enemies(t_game *g);
+void				move_enemies(t_game *g);
+void				draw_enemies(t_game *g);
+int					check_enemy_collision(t_game *g);
+void				show_game_over(t_game *g);
+void				restart_game(t_game *g);
 # endif
 
 void				destroy_images(t_game *g);

@@ -37,15 +37,29 @@ void	move_player(t_game *g, int dx, int dy)
 
 int	handle_key(int key, t_game *g)
 {
-	if (key == 65307) // ESC key
+#ifdef BONUS
+	if (g->game_over)
+	{
+		if (key == 'r' || key == 'R')
+		{
+			restart_game(g);
+			render_map(g);
+			return (0);
+		}
+		if (key == KEY_ESC)
+			exit(EXIT_SUCCESS);
+		return (0);
+	}
+#endif
+	if (key == KEY_ESC)
 		exit(EXIT_SUCCESS);
-	else if (key == 'w' || key == 'W' || key == 65362) // Up arrow
+	else if (key == 'w' || key == 'W' || key == 65362)
 		move_player(g, 0, -1);
-	else if (key == 's' || key == 'S' || key == 65364) // Down arrow
+	else if (key == 's' || key == 'S' || key == 65364)
 		move_player(g, 0, 1);
-	else if (key == 'a' || key == 'A' || key == 65361) // Left arrow
+	else if (key == 'a' || key == 'A' || key == 65361)
 		move_player(g, -1, 0);
-	else if (key == 'd' || key == 'D' || key == 65363) // Right arrow
+	else if (key == 'd' || key == 'D' || key == 65363)
 		move_player(g, 1, 0);
 	return (0);
 }
