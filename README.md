@@ -36,3 +36,4 @@ If optional textures are missing, the game still runs; enemy image and additiona
 Notes
 - Error output format: "Error\n" followed by a message to stderr
 - See docs/EXPLANATION.md and docs/REVIEW_QA.md for details
+- UML diagrams: docs/UML.md
