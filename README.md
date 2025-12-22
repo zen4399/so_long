@@ -1,39 +1,191 @@
 # so_long
 
-This is a 42 so_long project implementation.
+42 Tokyoのlevel 2プロジェクト
 
-- Language: C
-- Graphics: MiniLibX
-- Libft: included via submodule folder libft
-- Build: Makefile (targets: all, clean, fclean, re, bonus)
+## 概要
 
-How to build:
-- make
-- make bonus
+so_longは、MiniLibXグラフィックライブラリを使用した2Dゲームプロジェクトです。プレイヤーを操作してマップ上のすべてのアイテムを集め、出口に到達することが目標です。
 
-How to run:
-- ./so_long maps/valid_map.ber
+## 技術仕様
 
-Mandatory
-- Parse .ber map (rectangular, enclosed by walls, allowed characters 0/1/C/E/P, counts: 1 P, 1 E, >=1 C)
-- Verify reachability (DFS) from P to all C and E
-- Render with MiniLibX, move with WASD or arrows, block walls
-- Print movement count each move on the shell
-- ESC or close button exits cleanly
+- **言語**: C
+- **グラフィックライブラリ**: MiniLibX
+- **依存関係**: Libft（サブモジュールとして含まれています）
+- **ビルドシステム**: Makefile
 
-Bonus (bonus build only: make bonus)
-- Enemy patrols (tile 'M'), touching them causes game over
-- On-screen HUD for move count
-- Simple sprite animation for player (toggles between textures if textures/player2.xpm exists)
-- Loop hook used to update enemies and animation
+## コンパイル
 
-Assets
-- textures/*.xpm are expected. Optional for bonus:
-  - textures/enemy.xpm
-  - textures/player2.xpm
-If optional textures are missing, the game still runs; enemy image and additional player frame will be skipped.
+```bash
+make        # 通常版をビルド
+make bonus  # ボーナス機能を含めてビルド
+make clean  # オブジェクトファイルを削除
+make fclean # すべての生成ファイルを削除
+make re     # 再ビルド
+```
 
-Notes
-- Error output format: "Error\n" followed by a message to stderr
-- See docs/EXPLANATION.md and docs/REVIEW_QA.md for details
-- UML diagrams: docs/UML.md
+## 実行方法
+
+```bash
+./so_long maps/valid_map.ber
+```
+
+## ゲームの遊び方
+
+### 操作方法
+
+- **WASD** または **矢印キー**: プレイヤーの移動
+- **ESC** または **ウィンドウの閉じるボタン**: ゲームを終了
+
+### ゲーム目標
+
+1. マップ上のすべてのアイテム（C）を集める
+2. 出口（E）に到達してゲームをクリアする
+3. 移動回数を最小限に抑える
+
+## マップ仕様
+
+### 必須要件
+
+マップは`.ber`形式のテキストファイルで、以下の要件を満たす必要があります：
+
+- **矩形**: すべての行が同じ長さ
+- **壁で囲まれている**: マップの外周が壁（1）で完全に囲まれている
+- **許可される文字**:
+  - `0` - 空のスペース
+  - `1` - 壁
+  - `C` - 収集可能なアイテム
+  - `E` - 出口
+  - `P` - プレイヤーの開始位置
+  - `M` - 敵（ボーナスのみ）
+
+### 個数の制約
+
+- `P`（プレイヤー）: 正確に1個
+- `E`（出口）: 正確に1個
+- `C`（アイテム）: 最低1個以上
+
+### マップ検証
+
+- プレイヤーの位置からすべてのアイテムと出口に到達可能であることを確認（DFS使用）
+- 到達不可能なアイテムや出口がある場合はエラー
+
+### マップ例
+
+```
+111111
+1P0C01
+100001
+1C00E1
+111111
+```
+
+## 機能
+
+### 必須機能
+
+1. **マップパース**
+   - `.ber`ファイルの読み込みと検証
+   - マップ構造の妥当性チェック
+   - 到達可能性の検証（DFS）
+
+2. **グラフィック描画**
+   - MiniLibXを使用したタイル描画
+   - テクスチャの読み込みと表示
+   - スムーズな画面更新
+
+3. **プレイヤー移動**
+   - キーボード入力の処理
+   - 壁との衝突判定
+   - 移動回数のカウントとコンソール表示
+
+4. **ゲームロジック**
+   - アイテム収集の管理
+   - 出口到達の判定
+   - ゲームクリア/終了処理
+
+5. **クリーンな終了**
+   - ESCキーまたはウィンドウ閉じるボタンで終了
+   - すべてのメモリの適切な解放
+
+### ボーナス機能
+
+ボーナス版（`make bonus`）には以下の追加機能が含まれます：
+
+1. **敵キャラクター**
+   - マップ上を巡回する敵（`M`）
+   - 敵に触れるとゲームオーバー
+
+2. **HUD（ヘッドアップディスプレイ）**
+   - 画面上に移動回数を表示
+
+3. **スプライトアニメーション**
+   - プレイヤーキャラクターのアニメーション
+   - `textures/player2.xpm`が存在する場合、フレーム切り替え
+
+4. **ループフック**
+   - 敵の更新とアニメーション処理
+
+## アセット（テクスチャ）
+
+`textures/`ディレクトリに以下のXPMファイルが必要です：
+
+### 必須テクスチャ
+- `wall.xpm` - 壁
+- `floor.xpm` - 床
+- `player.xpm` - プレイヤー
+- `collectible.xpm` - アイテム
+- `exit.xpm` - 出口
+
+### ボーナス用テクスチャ（オプション）
+- `enemy.xpm` - 敵キャラクター
+- `player2.xpm` - プレイヤーアニメーション用の2枚目のフレーム
+
+**注**: オプションのテクスチャがない場合でもゲームは実行されますが、該当する機能はスキップされます。
+
+## エラーハンドリング
+
+- エラーメッセージは標準エラー出力（stderr）に出力
+- フォーマット: `"Error\n"` の後にエラーメッセージ
+- 一般的なエラー:
+  - マップファイルが開けない
+  - マップの形式が不正
+  - 必須要素の個数が不正
+  - アイテムや出口に到達不可能
+  - メモリ割り当てエラー
+
+## ドキュメント
+
+詳細なドキュメントは`docs/`ディレクトリにあります：
+
+- `EXPLANATION.md` - 実装の詳細説明
+- `REVIEW_QA.md` - レビュー用Q&A
+- `UML.md` - UML図
+
+## 学習ポイント
+
+1. **グラフィックプログラミング**
+   - MiniLibXの使い方
+   - イベント処理（キーボード、ウィンドウ）
+   - 画面描画とダブルバッファリング
+
+2. **ゲーム開発の基礎**
+   - ゲームループの実装
+   - 衝突判定
+   - 状態管理
+
+3. **アルゴリズム**
+   - DFS（深さ優先探索）による到達可能性チェック
+   - マップのパースと検証
+
+4. **メモリ管理**
+   - グラフィックリソースの管理
+   - 動的メモリの適切な解放
+   - メモリリークの防止
+
+## 作成者
+
+izen - 42 Tokyo
+
+## ライセンス
+
+このプロジェクトは42の学習目的で作成されています。
